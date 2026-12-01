@@ -49,6 +49,7 @@ class BookingApiTest {
     private Showtime showtimeWithAtLeast(int seats) {
         return showtimeRepository.findAll().stream()
                 .filter(s -> s.getAvailableSeats() >= seats)
+                .filter(s -> s.getPrice() * (long) seats <= 1_000_000L)
                 .findFirst()
                 .orElseThrow();
     }
